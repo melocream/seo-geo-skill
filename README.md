@@ -70,6 +70,22 @@ seo-geo-skill/
 
 ---
 
+## Claude Code 스킬로 설치 (추천)
+
+```bash
+git clone https://github.com/melocream/seo-geo-skill.git ~/.claude/skills/seo-geo-full
+```
+
+Next.js 프로젝트 폴더에서 Claude Code를 열고 이렇게 말하면 됩니다.
+
+> 이 사이트에 SEO·GEO 기본 세팅 해 줘
+
+Claude가 `SKILL.md`의 순서대로 확인 → 템플릿 복사 → 사이트맵·회사 정보 → 빌드 확인까지 진행합니다. 배포 후 구글 서치 콘솔과 네이버 서치어드바이저 제출은 직접 한 번 해 주세요.
+
+## 업데이트 기록
+
+- **2026-12-23** — 네이버 AI 브리핑 대응(서치어드바이저 사이트맵+RSS 제출), 구글 AI 모드·AI 개요 노출 조건(서치 콘솔 생성형 AI 설정) 확인 단계, AI 검색 크롤러와 학습 크롤러 구분(robots.ts), `SKILL.md`에 "자주 하는 실수" 표 추가, 구조화 데이터 설명을 구글 공식 입장에 맞춤
+
 ## 빠른 시작 (수동 설치)
 
 ### 1. 템플릿 복사

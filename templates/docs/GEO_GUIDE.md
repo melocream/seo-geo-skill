@@ -1,5 +1,7 @@
 # GEO Guide — Generative Engine Optimization for Next.js sites
 
+> Updated 2026-12-23: Google AI Mode eligibility (Search Console generative AI setting), Naver AI 브리핑, AI search vs training crawlers, structured-data wording aligned with Google.
+
 > Strategy + practical patterns for being cited by AI answer engines (Google AI Overview, Perplexity, ChatGPT Search, Claude Web Search). Aligned with **Google's official AI-features guidance** ([source](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
 
 ---
@@ -149,6 +151,17 @@ These appear directly in Google AI Overview, Perplexity, and ChatGPT answers.
 
 (This skill ships `app/sitemap.ts` + `app/robots.ts` with sensible defaults.)
 
+### AI crawlers: search bots ≠ training bots
+Blocking an AI company's **training** crawler does not have to block its **search** crawler. Decide separately:
+
+| Purpose | Bots (examples) | Default in this skill |
+|---|---|---|
+| AI search / citations | `OAI-SearchBot` (ChatGPT search), `Claude-SearchBot`, `PerplexityBot` | **Allow** — blocking removes you from AI answers |
+| Model training | `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended` | Your choice (commented template in `app/robots.ts`) |
+| User-triggered fetch | `ChatGPT-User`, `Claude-User`, `Perplexity-User` | Vendors note robots.txt may not apply |
+
+`llms.txt` is optional at best: Google Search ignores it, and server-log studies in 2026 show AI crawlers rarely fetch it. robots.txt + sitemap are the controls that matter.
+
 ### JavaScript SEO
 If your Next.js project uses heavy client-side rendering, ensure:
 - Critical content renders server-side (Next.js App Router does this by default)
@@ -185,11 +198,11 @@ Over generic `<div>` soup. AI parsing improves measurably.
 
 ## 6. AI Answer Engine — engine-by-engine tips
 
-### Google AI Overview (SGE)
-- Schema.org JSON-LD strongly helps (despite Google saying it isn't *required*, structured pages get cited more reliably)
+### Google AI Overviews / AI Mode
+- Eligibility (Google's generative-AI search guide, May 2026): the page must be **indexed, eligible for Search, and allowed to show a snippet**, and the site must be **included in Search Console's generative AI setting**. Check this first — no content trick helps an ineligible page.
+- Structured data: helpful only when it accurately describes what's visible on the page. Google says no special AI schema is needed — don't over-invest in markup "for AI".
 - First 30 words of the page should contain the answer + key entity
 - HTTPS + Core Web Vitals green
-- Search Console submission is the de facto entry point
 
 ### Perplexity / ChatGPT Search
 - Citable formats: short paragraphs, definitions, lists, tables
@@ -200,6 +213,11 @@ Over generic `<div>` soup. AI parsing improves measurably.
 - Markdown-friendly structure (H2/H3, lists, tables)
 - Correct code blocks (actually-runnable examples)
 - Plain language over marketing jargon
+
+### Naver AI 브리핑 (Korean sites)
+- AI 브리핑은 **네이버 검색에 수집된 문서** 중에서 출처를 고른다 → 서치어드바이저 사이트 등록 · 사이트맵 **과 RSS** 제출 · 주요 페이지 수집 요청이 출발점
+- 첫 문단에서 질문에 바로 답하기 · 날짜·금액처럼 확인 가능한 숫자 · 질문 하나에 페이지 하나 · 표/FAQ는 화면에 보이는 내용으로
+- 출처 선정 기준은 공개돼 있지 않고, 서치어드바이저에 "AI 브리핑 인용" 지표도 없다 → 9장 방식대로 대표 검색어를 정해 직접 검색·기록
 
 ---
 
@@ -241,6 +259,7 @@ Beyond classic SEO metrics:
 | AI Overview citation | Manually search target keywords; check if AI Overview cites your domain |
 | Perplexity citation | Search "[your category] [your brand]" on perplexity.ai; check Sources |
 | ChatGPT citation | Same, in ChatGPT Search |
+| Naver AI 브리핑 citation | 대표 검색어 5~10개를 정해 네이버에서 직접 검색 → 출처 표기에 도메인이 나오는지 월 1회 기록 (공식 지표 없음) |
 | Brand direct traffic | GA4 → Acquisition → Direct + Organic Brand growth |
 | Referer from AI tools | GA4 → Acquisition → Referer (some AI tools pass referer) |
 

@@ -91,10 +91,23 @@ Check that `sitemap.xml` and `robots.txt` are listed in the route output.
 > 2. Deploy
 > 3. Submit `https://www.yoursite.com/sitemap.xml` to:
 >    - Google Search Console (Sitemaps tab)
->    - Naver Search Advisor (사이트맵 제출)
+>    - Naver Search Advisor (사이트맵 + RSS 제출, 주요 페이지 수집 요청) — Naver AI 브리핑 인용 후보가 되는 출발점
+>    - Search Console → confirm the site is included in the generative AI setting (AI Overviews / AI Mode eligibility)
 > 4. Validate any page at https://search.google.com/test/rich-results to confirm JSON-LD parses
 >
 > See `docs/GEO_GUIDE.md` for ongoing content patterns (Answer-first, citable stats, FAQPage on commercial pages).
+
+## Common mistakes (update this list whenever a run goes wrong)
+
+| Mistake | Why it hurts | Do instead |
+|---|---|---|
+| Non-www domain in `@id`/`url` while the site redirects to www | Redirect loops, split canonical | Use the final www URL everywhere |
+| Treating `llms.txt` as the GEO fix | Google Search ignores it; AI crawlers rarely fetch it | robots.txt + sitemap + answer-first content |
+| Blocking all AI bots with one rule | Blocking `OAI-SearchBot`/`PerplexityBot` removes you from AI answers | Split search vs training bots (see `app/robots.ts`) |
+| FAQ/Service JSON-LD for content not visible on the page | Markup must describe visible content; risk of manual action | Render the FAQ on the page, then mark it up |
+| Rewriting or chunking pages "for AI" | Google explicitly says not to | Write for people, answer first |
+| Submitting the sitemap to Google only | Korean users search Naver; AI 브리핑 cites only Naver-indexed docs | Also register in Naver Search Advisor (+ RSS) |
+| Skipping Search Console's generative AI setting | Page can't appear in AI Overviews / AI Mode | Check it in Step 7 |
 
 ## Per-page schema additions (when user asks)
 
