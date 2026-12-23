@@ -154,7 +154,7 @@ Build/serve locally and open `/robots.txt` and `/sitemap.xml` in the browser; vi
 | FAQ/Service JSON-LD for content not visible on the page | Markup must describe visible content; risk of manual action | Render the FAQ on the page, then mark it up |
 | Rewriting or chunking pages "for AI" | Google explicitly says not to | Write for people, answer first |
 | Submitting the sitemap to Google only | Korean users search Naver; AI 브리핑 cites only Naver-indexed docs | Also register in Naver Search Advisor (+ RSS) |
-| Skipping Search Console's generative AI setting | Page can't appear in AI Overviews / AI Mode | Check it in Step 7 |
+| Skipping Search Console's generative AI setting | Page can't appear in AI Overviews / AI Mode | Check it in the final step |
 
 ## Per-page schema additions (when user asks)
 
