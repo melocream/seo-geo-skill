@@ -1,29 +1,49 @@
 ---
 name: seo-geo-full
-description: Use when adding SEO + GEO (Generative Engine Optimization) foundation to a Next.js 14+ App Router project. Generates lib/schema.ts (Service/ItemList/FAQPage builders), lib/faq-schema.ts, app/sitemap.ts (dynamic with hreflang), app/robots.ts, layout.tsx Organization/WebSite/ContactPoint JSON-LD, and docs/GEO_GUIDE.md. Optimizes for both classic search (Google/Bing/Naver) and AI answer engines (Google AI Overview/Perplexity/ChatGPT/Claude). User then sets NEXT_PUBLIC_SITE_URL and submits sitemap to Search Console.
+description: Use when adding an SEO + GEO (Generative Engine Optimization) foundation to any website whose code you can edit — plain HTML, Next.js, React/Vite, Astro, Nuxt, SvelteKit, Hugo/Jekyll, WordPress/PHP and others. Detects the stack, then adds robots.txt (AI search vs training crawlers), sitemap.xml, meta/canonical/Open Graph, Organization/WebSite/FAQ JSON-LD and docs/GEO_GUIDE.md. Optimizes for classic search (Google/Bing/Naver) and AI answers (Google AI Overviews/AI Mode, Naver AI 브리핑, ChatGPT search, Perplexity, Claude). User then submits the sitemap to Google Search Console and Naver Search Advisor.
 ---
 
 # SEO + GEO Full Foundation — Skill Workflow
 
-When invoked, this skill installs a production-grade SEO + GEO foundation into a Next.js App Router project.
+When invoked, this skill installs an SEO + GEO foundation into **any site whose source you can edit**. Next.js App Router gets typed templates (Track A); every other stack gets the framework-agnostic files in `templates/static/` (Track B).
 
-## Pre-flight Checks
+## Step 0 — Detect the stack (always first)
 
-Before touching files:
+Look at the project files, then pick the track and say which one you chose.
 
-1. **Project is Next.js 14+ App Router** — `next.config.ts` + `app/` directory
-2. **TypeScript** — `tsconfig.json` exists
-3. **No conflicts** — `lib/schema.ts`, `app/sitemap.ts`, `app/robots.ts` don't exist (or user wants to replace)
-4. **Locale strategy** — i18n routing exists (e.g., next-intl)? If yes, sitemap will be dual-locale. If not, simplify.
+| Signal in the repo | Stack | Track | Where things go |
+|---|---|---|---|
+| `next.config.*` + `app/` | Next.js App Router | **A** | `app/sitemap.ts`, `app/robots.ts`, layout metadata |
+| `next.config.*` + `pages/` only | Next.js Pages Router | B | `public/robots.txt`, `public/sitemap.xml` (or `next-sitemap`), `<Head>` in `_app`/`_document` |
+| `vite.config.*` + React/Vue SPA | Vite SPA | B | `public/robots.txt`, `public/sitemap.xml`, `index.html` head. **Warn:** client-only rendering — pre-render/SSG key pages so crawlers see the text |
+| `astro.config.*` | Astro | B | `public/robots.txt`, official `@astrojs/sitemap` or `make-sitemap.mjs` on `dist/`, head in the base layout |
+| `nuxt.config.*` | Nuxt | B | `public/robots.txt`, `@nuxtjs/sitemap` module or static file, `app.head`/`useHead` |
+| `svelte.config.*` | SvelteKit | B | `static/robots.txt`, `static/sitemap.xml`, `<svelte:head>` in the root layout |
+| `hugo.toml`/`config.toml` + `layouts/` | Hugo | B | sitemap is built in; add `static/robots.txt` and the head partial |
+| `_config.yml` + `_layouts/` | Jekyll | B | `jekyll-sitemap` plugin, `robots.txt` at root, head include |
+| `wp-content/` or `functions.php` | WordPress / PHP | B | core sitemap is `/wp-sitemap.xml` (or an SEO plugin); head via theme `header.php`/`wp_head`; robots via file or plugin |
+| only `.html` files | Plain HTML / static | B | files at the site root; run `make-sitemap.mjs` |
+| anything else | — | B | same files; find the shared head/layout and the folder served at `/` |
+
+If you can't edit the code (site builders like Wix/Imweb/Cafe24 without code access), stop and give the manual checklist from `docs/GEO_GUIDE.md` instead.
+
+## Pre-flight (both tracks)
+
+1. Find the **folder served at the site root** and the **shared head/layout** file
+2. Check for an existing `robots.txt`, sitemap, JSON-LD, or SEO plugin — **extend, don't duplicate**
+3. Multi-language? Plan hreflang for each locale
 
 Ask user for:
-- Company name (e.g., "Hypemarc")
-- Primary domain (e.g., "https://www.hypemarc.com") — **use the www version** to avoid redirect loops
-- Office address — or "service-area business" if no physical office
-- Contact email + phone
-- Locales (default: just `['en']` — but ask)
+- Company/site name
+- Primary domain — **use the final URL after redirects** (usually the www version)
+- Short description (one line)
+- Contact email (phone optional)
+- Office address — or "service-area / online only"
+- Locales (default: just `ko` or `en` — ask)
 
-## Workflow
+## Track A — Next.js App Router
+
+For Next.js 14+ App Router + TypeScript. Typed templates in `templates/app` and `templates/lib`.
 
 ### Step 1 — Copy core templates
 
@@ -77,17 +97,43 @@ npm run build
 
 Check that `sitemap.xml` and `robots.txt` are listed in the route output.
 
-### Step 7 — Report
+
+## Track B — Any other stack (HTML, Vite, Astro, Nuxt, SvelteKit, Hugo, Jekyll, WordPress…)
+
+### B1 — robots.txt
+Copy `templates/static/robots.txt` to the folder served at `/` (see Step 0 table). Replace the domain. Keep AI **search** bots allowed; training-bot blocks are optional and commented. If a robots.txt exists, merge — don't overwrite rules the user added.
+
+### B2 — sitemap.xml
+- Framework has an official sitemap generator (Astro `@astrojs/sitemap`, Nuxt `@nuxtjs/sitemap`, Jekyll `jekyll-sitemap`, Hugo built-in, WordPress core) → use it.
+- Otherwise build the static output and run:
+  `node templates/static/make-sitemap.mjs <built-folder> https://www.example.com > <built-folder>/sitemap.xml`
+  (add it to the build script so it stays fresh). Remove pages that shouldn't be indexed.
+
+### B3 — Head tags + JSON-LD
+Merge `templates/static/head-seo.html` into the shared head/layout:
+- per-page `<title>`, description, canonical, Open Graph (use the framework's head API where it has one — `useHead`, `<svelte:head>`, Hugo partial, `wp_head`)
+- Organization + WebSite JSON-LD on the home page (or every page) with the user's real info
+
+### B4 — FAQ / per-page schema (when asked)
+Use `templates/static/faq-section.html`: render the FAQ on the page first, then mark up the **same** text.
+
+### B5 — GEO guide
+Copy `templates/docs/GEO_GUIDE.md` to `docs/GEO_GUIDE.md`.
+
+### B6 — Verify
+Build/serve locally and open `/robots.txt` and `/sitemap.xml` in the browser; view page source to confirm the head tags and JSON-LD are in the **server-delivered HTML** (not only after JavaScript runs).
+
+## Final step — Report (both tracks)
 
 > Done. SEO + GEO foundation installed:
 >
-> - `lib/schema.ts` + `lib/faq-schema.ts` — Schema.org builders
-> - `app/sitemap.ts` + `app/robots.ts` — auto-generated
-> - Layout updated with Organization + WebSite + ContactPoint + PostalAddress JSON-LD
+> - Stack: <detected stack> (Track A or B)
+> - robots.txt (AI search bots allowed, training-bot opt-out noted) + sitemap.xml
+> - Head: title/description/canonical/Open Graph + Organization/WebSite JSON-LD
 > - `docs/GEO_GUIDE.md` — strategy reference
 >
 > Next steps:
-> 1. Add `NEXT_PUBLIC_SITE_URL=https://www.yoursite.com` to env
+> 1. (Next.js) Add `NEXT_PUBLIC_SITE_URL=https://www.yoursite.com` to env
 > 2. Deploy
 > 3. Submit `https://www.yoursite.com/sitemap.xml` to:
 >    - Google Search Console (Sitemaps tab)
@@ -101,6 +147,7 @@ Check that `sitemap.xml` and `robots.txt` are listed in the route output.
 
 | Mistake | Why it hurts | Do instead |
 |---|---|---|
+| Client-only SPA: content and JSON-LD appear only after JavaScript runs | Crawlers may see an empty page | Pre-render/SSG key pages; check "view source" |
 | Non-www domain in `@id`/`url` while the site redirects to www | Redirect loops, split canonical | Use the final www URL everywhere |
 | Treating `llms.txt` as the GEO fix | Google Search ignores it; AI crawlers rarely fetch it | robots.txt + sitemap + answer-first content |
 | Blocking all AI bots with one rule | Blocking `OAI-SearchBot`/`PerplexityBot` removes you from AI answers | Split search vs training bots (see `app/robots.ts`) |

@@ -1,0 +1,18 @@
+# robots.txt — put at the site root (https://www.example.com/robots.txt)
+# AI search bots (ChatGPT search, Claude, Perplexity) are allowed by the * rule.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Optional: opt out of AI *training* without leaving AI search results.
+# Uncomment the bots you want to block (see docs/GEO_GUIDE.md "AI crawlers").
+# User-agent: GPTBot
+# Disallow: /
+# User-agent: ClaudeBot
+# Disallow: /
+# User-agent: CCBot
+# Disallow: /
+# User-agent: Google-Extended
+# Disallow: /
+
+Sitemap: https://www.example.com/sitemap.xml

@@ -1,4 +1,4 @@
-# GEO Guide — Generative Engine Optimization for Next.js sites
+# GEO Guide — Generative Engine Optimization for any website
 
 > Updated 2026-12-23: Google AI Mode eligibility (Search Console generative AI setting), Naver AI 브리핑, AI search vs training crawlers, structured-data wording aligned with Google.
 

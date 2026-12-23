@@ -1,6 +1,6 @@
 # SEO + GEO 풀태깅 스킬
 
-> Next.js 14+ App Router 프로젝트에 **15분 안에** SEO + GEO (Generative Engine Optimization) 인프라를 박아주는 Claude Code 스킬 + 드롭인 템플릿.
+> 코드를 고칠 수 있는 웹사이트라면 어디든(HTML, Next.js, React·Vite, Astro, Nuxt, SvelteKit, Hugo, Jekyll, 워드프레스 등) **15분 안에** SEO + GEO (Generative Engine Optimization) 기본기를 깔아 주는 Claude Code 스킬 + 템플릿. 스킬이 사이트 구조를 먼저 알아보고 맞는 방식으로 설치해요.
 
 - Schema.org JSON-LD 빌더 (Organization, Service, SoftwareApplication, FAQPage, Article, ItemList)
 - Sitemap.xml + robots.txt 자동 생성
@@ -76,13 +76,15 @@ seo-geo-skill/
 git clone https://github.com/melocream/seo-geo-skill.git ~/.claude/skills/seo-geo-full
 ```
 
-Next.js 프로젝트 폴더에서 Claude Code를 열고 이렇게 말하면 됩니다.
+내 웹사이트 프로젝트 폴더에서 Claude Code를 열고 이렇게 말하면 됩니다. (Next.js, 순수 HTML, React·Vite, Astro, 워드프레스 등 코드를 고칠 수 있으면 OK)
 
 > 이 사이트에 SEO·GEO 기본 세팅 해 줘
 
-Claude가 `SKILL.md`의 순서대로 확인 → 템플릿 복사 → 사이트맵·회사 정보 → 빌드 확인까지 진행합니다. 배포 후 구글 서치 콘솔과 네이버 서치어드바이저 제출은 직접 한 번 해 주세요.
+Claude가 `SKILL.md`의 순서대로 사이트 구조 확인 → robots.txt·사이트맵 → 머리말 태그·회사 정보(JSON-LD) → 확인까지 진행합니다. 순수 HTML 사이트는 `templates/static/`의 파일과 사이트맵 생성 스크립트를 씁니다. 배포 후 구글 서치 콘솔과 네이버 서치어드바이저 제출은 직접 한 번 해 주세요.
 
 ## 업데이트 기록
+
+- **2026-12-23 (2)** — Next.js 전용 → 모든 웹사이트 지원. 0단계에서 사이트 구조(HTML·Vite·Astro·Nuxt·SvelteKit·Hugo·Jekyll·워드프레스 등) 감지, 공용 템플릿 `templates/static/` 추가 (robots.txt, 머리말 태그+JSON-LD, FAQ 섹션, 의존성 없는 사이트맵 생성 스크립트)
 
 - **2026-12-23** — 네이버 AI 브리핑 대응(서치어드바이저 사이트맵+RSS 제출), 구글 AI 모드·AI 개요 노출 조건(서치 콘솔 생성형 AI 설정) 확인 단계, AI 검색 크롤러와 학습 크롤러 구분(robots.ts), `SKILL.md`에 "자주 하는 실수" 표 추가, 구조화 데이터 설명을 구글 공식 입장에 맞춤
 
@@ -228,7 +230,7 @@ Claude: [schema.ts, sitemap.ts, robots.ts, layout JSON-LD, GEO_GUIDE.md 자동 �
 
 - **v1.0** (2026-05) — Hypemarc Website 에서 첫 추출
 - **v1.1** (2026-05) — Google AI Optimization Guide 와 정렬 (8개 갭 보강)
-- 대상: Next.js 14+ (App Router) + TypeScript
+- 대상: 코드를 고칠 수 있는 모든 웹사이트. Next.js 14+ App Router는 타입 템플릿(Track A), 그 외(HTML·Vite·Astro·Nuxt·SvelteKit·Hugo·Jekyll·워드프레스 등)는 공용 템플릿(Track B). 코드 접근이 없는 사이트 빌더(윅스·아임웹 등)는 GEO 가이드의 수동 체크리스트로 안내
 
 ---
 

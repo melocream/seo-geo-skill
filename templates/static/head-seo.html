@@ -1,0 +1,39 @@
+<!-- Paste inside <head> on every page (or your layout/head partial). Replace example values. -->
+<title>페이지 제목 | 회사명</title>
+<meta name="description" content="이 페이지가 답하는 질문을 한두 문장으로 (첫 문단과 같은 내용)">
+<link rel="canonical" href="https://www.example.com/this-page">
+<meta name="robots" content="index, follow">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="페이지 제목">
+<meta property="og:description" content="한두 문장 설명">
+<meta property="og:url" content="https://www.example.com/this-page">
+<meta property="og:image" content="https://www.example.com/og.png">
+<!-- Multi-language sites only -->
+<!-- <link rel="alternate" hreflang="ko" href="https://www.example.com/ko/this-page"> -->
+<!-- <link rel="alternate" hreflang="en" href="https://www.example.com/en/this-page"> -->
+
+<!-- Organization + WebSite JSON-LD: put on the home page (or every page). Describe only what is true and visible. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.example.com/#organization",
+      "name": "회사명",
+      "url": "https://www.example.com",
+      "logo": "https://www.example.com/logo.png",
+      "description": "한 줄 소개",
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "hello@example.com" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.example.com/#website",
+      "url": "https://www.example.com",
+      "name": "회사명",
+      "publisher": { "@id": "https://www.example.com/#organization" }
+    }
+  ]
+}
+</script>
