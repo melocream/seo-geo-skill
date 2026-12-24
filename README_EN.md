@@ -1,210 +1,72 @@
-# SEO + GEO Full Tagging Skill
+# SEO + GEO Skill — get your site found in search and AI answers
 
-> Production-grade SEO + GEO (Generative Engine Optimization) foundation for Next.js 14+ App Router projects.
+> A free Claude Code skill that sets up an SEO (search) + GEO (AI-answer citation) foundation on **any website whose code you can edit** in about 15 minutes — plain HTML, Next.js, React/Vite, Astro, Nuxt, SvelteKit, Hugo, Jekyll, WordPress/PHP. The skill detects your stack first, then installs the right way.
 
-A reusable Claude Code skill + drop-in templates that give a new Next.js site a complete search foundation in **under 15 minutes**:
+🇰🇷 한국어: [README.md](./README.md)
 
-- Schema.org JSON-LD builders (Organization, Service, SoftwareApplication, FAQPage, Article, ItemList)
-- Sitemap.xml + robots.txt auto-generated
-- hreflang + canonical URLs across pages
-- GEO patterns (Answer-first, FAQPage, E-E-A-T) baked in
-- Complete `GEO_GUIDE.md` reference doc
+## In three lines
 
-Extracted from production use at [Hypemarc Website](https://www.hypemarc.com).
+1. **Install:** `git clone https://github.com/melocream/seo-geo-skill.git ~/.claude/skills/seo-geo-full`
+2. **Use:** open Claude Code in your site folder → "Set up the SEO/GEO foundation for this site"
+3. **Finish:** after deploy, submit the sitemap to Google Search Console (and Naver Search Advisor for Korean sites)
 
----
+## What it does
 
-## What's Inside
+| Item            | Details                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stack detection | Reads the repo and decides where each file goes                                                                                                     |
+| robots.txt      | AI **search** crawlers (ChatGPT search, Claude, Perplexity) allowed; AI **training** crawlers optionally blocked                                    |
+| Sitemap         | Uses the framework's own generator if it has one, otherwise a zero-dependency script                                                                |
+| Head tags       | title, description, canonical, Open Graph, hreflang                                                                                                 |
+| JSON-LD         | Organization, WebSite, visible-FAQ markup — only for content that is on the page                                                                    |
+| GEO guide       | Answer-first writing, citable facts, engine-by-engine tips (Google AI Overviews/AI Mode, Naver AI 브리핑, ChatGPT, Perplexity, Claude), measurement |
 
-```
-seo-geo-skill/
-├── README.md                                ← You are here
-├── SKILL.md                                 ← Claude Code skill definition
-├── templates/
-│   ├── lib/
-│   │   ├── schema.ts                        ← Reusable Schema.org builders
-│   │   └── faq-schema.ts                    ← FAQPage helper
-│   ├── app/
-│   │   ├── sitemap.ts                       ← Dynamic sitemap with hreflang
-│   │   ├── robots.ts                        ← Allow + sitemap reference
-│   │   └── [locale]/
-│   │       └── layout.tsx.example           ← Org + WebSite + ContactPoint + Address JSON-LD
-│   └── docs/
-│       └── GEO_GUIDE.md                     ← Strategy + measurement guide
-├── examples/
-│   ├── README.md
-│   └── page-schema-examples.tsx             ← Service, FAQ, ItemList per-page patterns
-└── LICENSE                                  ← MIT
-```
+## Supported stacks
 
----
+| Site                                 | Track                    | Where things go                                                             |
+| ------------------------------------ | ------------------------ | --------------------------------------------------------------------------- |
+| Next.js 14+ App Router               | **A** · typed templates  | `app/sitemap.ts`, `app/robots.ts`, layout metadata                          |
+| Plain HTML / static                  | **B** · shared templates | root `robots.txt`, `sitemap.xml`, each page's `<head>`                      |
+| React/Vue (Vite)                     | B                        | `public/` + `index.html` (pre-render key pages if rendering is client-only) |
+| Astro · Nuxt · SvelteKit             | B                        | `public/`/`static/` + base layout head, official sitemap modules            |
+| Hugo · Jekyll                        | B                        | built-in/plugin sitemap + head partial                                      |
+| WordPress/PHP                        | B                        | core sitemap (`/wp-sitemap.xml`) + theme `header.php`/`wp_head`             |
+| No-code builders without code access | guidance only            | manual checklist in `GEO_GUIDE.md`                                          |
 
-## Why use this
-
-| Without this skill | With this skill |
-|---|---|
-| Hand-write `<meta>` tags per page | Type-safe Metadata API + reusable Schema.org builders |
-| Forget hreflang or canonical | Built into layout + per-page Metadata |
-| Confused about which schema to use | `lib/schema.ts` has Service, ItemList, SoftwareApplication, FAQPage builders ready |
-| AI answer engines (Perplexity, ChatGPT, Google AI Overview) can't extract your content | FAQPage + Answer-first patterns + E-E-A-T signals baked in |
-| sitemap.xml missing pages or wrong domain | Centralized sitemap.ts reads pages array + blog posts dynamically |
-
----
-
-## Why "SEO + GEO"?
-
-**SEO** = Search Engine Optimization (Google·Bing·Naver classic ranking)
-**GEO** = Generative Engine Optimization (Google AI Overview·Perplexity·ChatGPT·Claude answer-engine citations)
-
-Both share the same foundation (schema.org, hreflang, structured content), but GEO emphasizes:
-1. **Answer-first** content structure (key answer in first paragraph)
-2. **FAQPage schema** for direct extraction by AI
-3. **Citable statistics** (specific numbers + sources)
-4. **E-E-A-T signals** (author, date, organization)
-
-This skill ships templates that satisfy both. See `templates/docs/GEO_GUIDE.md` for the strategy.
-
----
-
-## Quick Start (manual)
-
-### 1. Copy templates
-
-```bash
-cp templates/lib/schema.ts                   your-project/lib/schema.ts
-cp templates/lib/faq-schema.ts               your-project/lib/faq-schema.ts
-cp templates/app/sitemap.ts                  your-project/app/sitemap.ts
-cp templates/app/robots.ts                   your-project/app/robots.ts
-cp templates/docs/GEO_GUIDE.md               your-project/docs/GEO_GUIDE.md
-```
-
-### 2. Add to root layout JSON-LD
-
-Open `templates/app/[locale]/layout.tsx.example` and merge the Organization + WebSite JSON-LD into your existing layout (replace `Hypemarc` and address details with yours).
-
-### 3. Customize sitemap.ts
-
-Edit the `pages` array in `app/sitemap.ts`:
-```ts
-const pages = ['', '/about', '/products', '/contact'];
-```
-
-### 4. Add per-page schemas (optional but recommended)
-
-Use `lib/schema.ts` builders in any page:
-
-```tsx
-// app/products/page.tsx
-import { buildServiceSchema } from '@/lib/schema';
-
-export default async function ProductsPage() {
-  const schema = buildServiceSchema({
-    path: '/products',
-    name: 'Our Service',
-    description: '...',
-    serviceType: '...',
-  });
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-      ...
-    </>
-  );
-}
-```
-
-### 5. Set `NEXT_PUBLIC_SITE_URL`
-
-```bash
-# .env.local
-NEXT_PUBLIC_SITE_URL=https://www.yoursite.com
-```
-
-### 6. Done
-
-Submit `sitemap.xml` to Google Search Console + Naver Search Advisor. AI answer engines (Perplexity, ChatGPT) start picking up structured content within 1-2 weeks.
-
----
-
-## Quick Start (Claude Code skill)
+## What's inside
 
 ```
-You: /seo-geo-full
-Claude: I'll set up SEO + GEO foundation for your Next.js project.
-        - Company name?
-        - Primary domain?
-        - Office address (or "service-area business")?
-You: Hypemarc / https://www.hypemarc.com / Seoul Songpa-gu
-Claude: [generates schema.ts, sitemap.ts, robots.ts, layout JSON-LD, GEO_GUIDE.md]
-       Done. NEXT_PUBLIC_SITE_URL added to .env.example.
+SKILL.md                      skill definition (detect → Track A/B → report · common mistakes)
+templates/static/             Track B: robots.txt · head-seo.html · faq-section.html · make-sitemap.mjs
+templates/app/, templates/lib/  Track A: Next.js App Router typed templates
+templates/docs/GEO_GUIDE.md   strategy, engine tips, measurement
+examples/                     per-page schema examples (Next.js)
 ```
 
----
+## Manual install
 
-## Schema Builders (out of the box)
+**Any site (Track B):** copy `templates/static/robots.txt` to the web root · build a sitemap with
+`node templates/static/make-sitemap.mjs <built-site-folder> https://www.example.com > <built-site-folder>/sitemap.xml`
+· merge `head-seo.html` into your shared `<head>` · use `faq-section.html` for FAQs · check "view source".
 
-| Builder | Use case |
-|---|---|
-| `buildServiceSchema({ path, name, description, ... })` | Any service-offering page |
-| `buildItemListSchema({ path, name, items, mapItem })` | List pages (cases, portfolio, products) |
-| `generateFAQSchema([{ question, answer }, ...])` | FAQ sections — direct AI answer extraction |
+**Next.js App Router (Track A):** copy `templates/lib/*`, `templates/app/sitemap.ts`, `templates/app/robots.ts`, merge `templates/app/[locale]/layout.tsx.example`, set `NEXT_PUBLIC_SITE_URL`.
 
-Plus copy-paste examples in `templates/app/[locale]/layout.tsx.example`:
-- **Organization** + ContactPoint + PostalAddress
-- **WebSite**
-- **SoftwareApplication** (for SaaS products)
-- **Article** (for blog posts)
+**After deploy:** submit the sitemap in Search Console and confirm the site is included in its generative AI setting · Naver Search Advisor: sitemap **+ RSS** · validate with the [Rich Results Test](https://search.google.com/test/rich-results) · track 5–10 queries monthly.
 
----
+## Ground rules (December 2026)
 
-## GEO Patterns (5 principles built in)
+- Google AI features run on core Search: indexed + snippet-eligible + included in Search Console's generative AI setting. No special AI schema. ([Google guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
+- Structured data helps only when it describes visible content.
+- `llms.txt`: Google Search ignores it; 2026 log studies show AI crawlers rarely fetch it. robots.txt + sitemap matter more.
+- Don't chunk or rewrite content for AI, don't mark up hidden content, don't block all AI bots with one rule.
 
-1. **Answer-first** — Each page/blog opens with the key answer in 1-2 sentences (see `GEO_GUIDE.md`)
-2. **Schema.org JSON-LD** — Every page has structured data
-3. **Citable statistics** — Specific numbers + sources (templates show how to mark them)
-4. **E-E-A-T signals** — Author, date, organization on every blog post
-5. **FAQPage** — Recommended on every commercial page (Service, Product, Pricing)
+## Changelog
 
-See `templates/docs/GEO_GUIDE.md` for the full strategy + measurement guide.
-
----
-
-## Safety / defaults
-
-| Scenario | Behavior |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` empty | Falls back to `https://www.example.com` placeholder (you'll see it in source — easy to spot) |
-| Page metadata missing | Inherits from root layout (`title.template` and `description`) |
-| Schema validation | Use [Google Rich Results Test](https://search.google.com/test/rich-results) to validate after deploy |
-
----
-
-## What's NOT included (intentional scope)
-
-- ❌ Open Graph image generation — bring your own `og-default.png`
-- ❌ Blog content management — separate concern (MDX templates available in other skills)
-- ❌ Google Search Console / Naver Search Advisor account setup — manual one-time steps documented in `GEO_GUIDE.md`
-- ❌ Bing Webmaster Tools — add manually if needed
-
----
-
-## Versioning
-
-- **v1.0** (2026-05) — Initial extraction from Hypemarc Website
-- Built for: Next.js 14+ (App Router) + TypeScript
-
----
-
-## Related Skills
-
-- **GA4 Full Tagging Skill** — pair this with [ga4-full-tagging-skill](https://github.com/melocream/ga4-full-tagging-skill) for complete analytics + search foundation.
-
----
+- **v2.0 (2026-12-23)** — any website: stack detection, shared `templates/static/`, client-rendering warning
+- **v1.2 (2026-12-23)** — Naver AI 브리핑, Google AI Mode eligibility, AI search vs training crawlers, common-mistakes table
+- **v1.1 (2026-05)** — aligned with Google's generative AI search guide
+- **v1.0 (2026-05)** — extracted from a production site
 
 ## License
 
-MIT. Use freely in commercial and personal projects.
+MIT.
